@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; color: #1f2933; }
+h1 { font-size: 1.5rem; margin: 0; }
+h2, h3 { font-size: 1.05rem; margin: 0; }
+p { margin: 0; }
+
+.page { max-width: 760px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.card { background: #fff; border: 1px solid #dde1e6; border-radius: 8px; padding: 16px; }
+.auth { max-width: 360px; margin: 10vh auto; display: grid; gap: 16px; }
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 4px; font-size: 0.9rem; font-weight: 600; min-width: 0; }
+
+/* 16px inputs stop iOS zooming in on focus */
+input, select, textarea, button { font: inherit; font-size: 1rem; }
+input, select, textarea { width: 100%; padding: 8px; border: 1px solid #c3cad2; border-radius: 6px; background: #fff; }
+button { padding: 8px 14px; border: 1px solid #2457d6; border-radius: 6px; background: #2457d6; color: #fff; cursor: pointer; }
+button.secondary { background: #fff; color: #2457d6; }
+button.danger { background: #fff; color: #b42318; border-color: #b42318; }
+button:disabled { opacity: 0.5; cursor: default; }
+
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.summary .card { padding: 12px 4px; display: grid; justify-items: center; font-size: 0.85rem; }
+.summary strong { font-size: 1.5rem; }
+.filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.filters input { grid-column: 1 / -1; }
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.actions { display: flex; align-items: center; gap: 8px; }
+
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tasks li { display: flex; justify-content: space-between; gap: 12px; }
+.task-body { display: grid; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; align-items: center; }
+.badge { padding: 2px 8px; border-radius: 999px; background: #e6e9ed; }
+.badge.done { background: #d5f2dd; }
+.badge.in-progress { background: #dbe7ff; }
+.badge.high { background: #fde1de; }
+.badge.medium { background: #fdf0cc; }
+
+.pagination { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.error { color: #b42318; background: #fdecea; padding: 8px 12px; border-radius: 6px; }
+.center { text-align: center; padding: 24px 0; }
+
+@media (max-width: 560px) {
+  .summary { grid-template-columns: repeat(2, 1fr); }
+  .filters, .row { grid-template-columns: 1fr; }
+  .tasks li { flex-direction: column; }
+}

@@ -8,7 +8,7 @@ export default function TaskList({ tasks, onEdit, onDelete }) {
   return (
     <ul className="tasks">
       {tasks.map((task) => (
-        <li className="card" key={task._id}>
+        <li className={`card priority-${task.priority}`} key={task._id}>
           <div className="task-body">
             <h3>{task.title}</h3>
             {task.description && <p>{task.description}</p>}

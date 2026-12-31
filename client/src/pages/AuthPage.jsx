@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 
-// Login and register share one form; register just has an extra name field.
+
 export default function AuthPage({ mode }) {
   const isRegister = mode === 'register';
   const { authenticate, error: sessionError } = useAuth();

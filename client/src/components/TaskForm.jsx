@@ -3,7 +3,6 @@ import { PRIORITY_LABELS, STATUS_LABELS, toOptions } from '../constants.jsx';
 
 const EMPTY = { title: '', description: '', status: 'todo', priority: 'medium', dueDate: '' };
 
-// Used for both adding (no task) and editing (existing task).
 export default function TaskForm({ task, onSave, onCancel }) {
   const [form, setForm] = useState(() =>
     task

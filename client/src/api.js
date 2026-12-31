@@ -1,7 +1,7 @@
 const BASE = import.meta.env.VITE_API_URL || '';
 export const TOKEN_KEY = 'token';
 
-// Small fetch wrapper: adds the token and turns error responses into Errors.
+
 export async function api(path, { method = 'GET', body, signal } = {}) {
   const token = localStorage.getItem(TOKEN_KEY);
   const headers = {};
@@ -25,7 +25,7 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
-    // An expired token on any request sends the user back to login
+
     if (res.status === 401 && token) window.dispatchEvent(new Event('session-expired'));
     const details = data.errors?.map((e) => e.message).join('. ');
     throw new Error(details || data.message || `Request failed (${res.status})`);

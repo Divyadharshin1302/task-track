@@ -14,7 +14,7 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
-  // Restore the session after a page reload
+  
   useEffect(() => {
     window.addEventListener('session-expired', logout);
     if (localStorage.getItem(TOKEN_KEY)) {
@@ -26,7 +26,6 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('session-expired', logout);
   }, []);
 
-  // mode is "login" or "register"
   async function authenticate(mode, form) {
     const data = await api(`/auth/${mode}`, { method: 'POST', body: form });
     localStorage.setItem(TOKEN_KEY, data.token);

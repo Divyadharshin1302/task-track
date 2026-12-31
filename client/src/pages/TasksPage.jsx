@@ -16,14 +16,12 @@ export default function TasksPage() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [editing, setEditing] = useState(null); // null = closed, {} = new, task = edit
-  const [version, setVersion] = useState(0); // bumped to reload after a change
-
-  // Any change to search or filters goes back to page 1
+  const [editing, setEditing] = useState(null); 
+  const [version, setVersion] = useState(0); 
   const updateFilters = (changes) => setQuery((q) => ({ ...q, ...changes, page: 1 }));
   const reload = () => setVersion((v) => v + 1);
 
-  // Wait until the user stops typing before searching
+  
   useEffect(() => {
     const term = search.trim();
     if (term === query.search) return;
@@ -32,7 +30,7 @@ export default function TasksPage() {
   }, [search, query.search]);
 
   useEffect(() => {
-    // Abort the old request so a slow response cannot overwrite a newer one
+    
     const controller = new AbortController();
     const { signal } = controller;
     const params = new URLSearchParams({ limit: PAGE_SIZE });
@@ -44,7 +42,7 @@ export default function TasksPage() {
     setError('');
     Promise.all([api(`/tasks?${params}`, { signal }), api('/tasks/stats', { signal })])
       .then(([list, counts]) => {
-        // e.g. the last task on the last page was deleted
+        
         if (list.tasks.length === 0 && list.page > 1) {
           setQuery((q) => ({ ...q, page: Math.max(1, list.totalPages) }));
           return;
